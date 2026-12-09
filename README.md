@@ -77,6 +77,8 @@ Two routes to the same result: pick one.
 3. The AI returns a completed `cv/cv-private.md` plus a short list of personalization edits. **Review it before using it:** check that your personal data (address, phone, referees, birth date) is wrapped in `PRIVATE` markers, that every publication is present, and that your name is bold (`**Yourname, A.**`) in each reference.
 4. In your repository, open `cv/cv-private.md`, click the pencil icon, select all, paste the AI's version, and **Commit changes**.
 
+**Shortcut if your AI is connected to GitHub.** Some AI assistants can be connected to your GitHub account (a "GitHub connector", as in Vibe). If yours is, you do not need to copy anything by hand: give the AI the same prompt together with your CV and the address of your repository, and it can create and commit all the files for you — the converted CV, the personalization edits, everything. The connector is a convenience, not a requirement: without it, any AI assistant works, and you transfer its output yourself as described in step 4. Either way, review the result (see step 3).
+
 ### Route B — by hand (~45–90 minutes)
 
 Open `cv/cv-private.md` and replace the dummy content ("Alex J. Doe", University of Example) with your own, section by section. The file's comment header and [cv/README.md](cv/README.md) document everything, including the marker system summarized below.
@@ -112,6 +114,16 @@ Six small edits, all in the GitHub web UI (open the file → pencil icon → edi
 The styling (`styles.css`), the page templates' headings and the workflows' logic can also be customized later, but none of it is required: the defaults produce a complete, coherent site.
 
 To use a real photo instead of the placeholder: upload a JPG/PNG under `assets/images/` via the GitHub web UI (binary files cannot be added by editing text), then change the `about.image` path in `index.qmd`.
+
+### Make the design your own (all optional)
+
+Nothing below is required — the defaults produce a complete, coherent site. But once the repository is yours, so is every line in it, and you are free to rework the design entirely. All the files are plain text, so you can ask your AI assistant to restyle things for you: paste the relevant file into the chat and say what you want changed.
+
+- **Colors** — everything lives in `styles.css`. The default is a green, terminal-inspired palette: search for the hex codes (`#16a34a`, `#166534`, …) and replace them with yours to change the site's accent color throughout.
+- **Fonts** — the Google Fonts are loaded in `header.html` and applied in `styles.css` (search for `font-family`).
+- **Overall theme** — `format.html.theme.light` in `_quarto.yml` accepts any [Bootswatch theme](https://bootswatch.com/) (`cosmo`, `litera`, `morph`, …), which changes the general look in one line.
+- **Navbar tabs** — the tab list is `navbar.right` in `_quarto.yml`. To add a page (e.g. a Teaching page): create `teaching.qmd` at the repository root, add it to the `render:` list at the top of `_quarto.yml`, and add its entry to the navbar.
+- **Photo in link previews** — this is the one visible extra most people want. When someone shares your site's link on LinkedIn, X or in a messaging app, the preview card shows a thumbnail image only if the site provides one. Upload a JPG/PNG photo under `assets/images/` via the GitHub web UI (binary files cannot be added by editing text), then set `open-graph.image:` to its path in `_quarto.yml` (and, for the homepage hero, the `about.image` path in `index.qmd`). Until you do, shared links show a clean title and description but no picture.
 
 ## Part 4 — Publish
 
