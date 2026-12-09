@@ -61,7 +61,9 @@ Other sections (`## INFO`, `## REFERENCES`, `## CONFERENCES, INVITED PRESENTATIO
 ## Previewing the PDFs
 
 - **Public PDF**: no preview needed, it is on the website after the next push (navbar → CV).
-- **Private PDF**: open the **Actions** tab → the *Personal CV (private artifact)* workflow → the latest run → scroll to *Artifacts* → download the zip. The artifact stays private to your repository and expires after 7 days. Or render locally (requires [Quarto](https://quarto.org/) with TinyTeX, `quarto install tinytex`):
+- **Private PDF**: open the **Actions** tab → the *Personal CV (private artifact)* workflow → the latest run → scroll to *Artifacts* → download the zip. The artifact stays within your repository and expires after 7 days. Or render locally (requires [Quarto](https://quarto.org/) with TinyTeX, `quarto install tinytex`):
+
+  > **Reminder:** on a *public* repository, anyone signed into GitHub can download run artifacts, so this PDF is only truly private if your repository is private (see the main README, Part 0 and Part 7).
 
   ```bash
   bash scripts/make_private_cv.sh

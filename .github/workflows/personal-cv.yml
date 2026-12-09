@@ -1,7 +1,12 @@
 # Personal-CV workflow: renders the FULL CV (including personal data) to a
-# PDF and attaches it to this Actions run as a PRIVATE artifact. It is never
-# published: only people with access to your repository can download it,
-# and the artifact expires after 7 days. Use it for job applications.
+# PDF and attaches it to this Actions run as an artifact. It is never
+# published to the website (gh-pages): the artifact is separate from the
+# site and expires after 7 days. Use it for job applications.
+# PRIVACY: the artifact is downloadable by anyone with READ access to the
+# repository. That means only collaborators on a private repository — but
+# EVERYONE signed into GitHub if the repository is public. If your
+# repository is public, keep personal data out of the CV (and the repo)
+# and render the application PDF locally instead (see README, Part 7).
 # It runs automatically when cv/cv-private.md changes, or manually from the
 # Actions tab ("Run workflow").
 on:

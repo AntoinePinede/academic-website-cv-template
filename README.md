@@ -52,7 +52,7 @@ If you do not have a GitHub account yet, [create one now](https://github.com/sig
 
 **Public or private repository?** In Part 1 you will choose the visibility of your site's repository:
 
-- **Public** (works on the free GitHub plan): the published site is public anyway, and academic CVs usually are too. But note: with a public repository, *everything in the repository* is visible to the world, including the lines between the `PRIVATE` markers (which never appear on the site itself, but are readable in the source). Choose this only if your CV contains nothing you would not already publish.
+- **Public** (works on the free GitHub plan): the published site is public anyway, and academic CVs usually are too. But note: with a public repository, *everything in the repository* is visible to the world, including the lines between the `PRIVATE` markers (which never appear on the site itself, but are readable in the source). Also, *workflow run artifacts are downloadable by anyone signed into GitHub*, which affects the private-CV workflow of Part 7. Choose this only if your CV contains nothing you would not already publish.
 - **Private** (requires a paid plan, e.g. GitHub Pro, currently about $4/month): the repository contents are visible only to you, while the published site stays public. Your CV's personal data (address, phone, referees) is then never exposed in the source. This is what the original site built on this pipeline does.
 
 The GitHub Pages *website* itself is always public on the internet, whatever you choose.
@@ -166,7 +166,9 @@ Two more things that shape how your site appears around the internet, already wi
 
 The pipeline also produces the *opposite* of the public CV: the full version **including** personal data, for job and grant applications. It is never published, not even in your repository.
 
-Whenever `cv/cv-private.md` changes, the workflow **Personal CV (private artifact)** runs automatically. Open the **Actions** tab → the latest *Personal CV (private artifact)* run → scroll down to **Artifacts** → download `CV_Private` (a zip containing the PDF). Only people with access to your repository can see it, and the artifact expires after 7 days; a fresh one is produced by the next run.
+Whenever `cv/cv-private.md` changes, the workflow **Personal CV (private artifact)** runs automatically. Open the **Actions** tab → the latest *Personal CV (private artifact)* run → scroll down to **Artifacts** → download `CV_Private` (a zip containing the PDF). The artifact expires after 7 days; a fresh one is produced by the next run.
+
+**Careful if your repository is public.** GitHub lets *anyone signed in* download the artifacts of a public repository's workflow runs — not only you. So this workflow is only truly private if your **repository is private**. If your repository is public, keep genuinely personal data out of it entirely: leave the `PRIVATE` blocks empty of anything sensitive (or move that data to a local copy of the CV outside GitHub), and render the application PDF locally with Quarto instead of relying on the artifact.
 
 If you prefer rendering it locally (requires [Quarto](https://quarto.org/) with TinyTeX): `bash scripts/make_private_cv.sh`, and keep the resulting PDF to yourself.
 
