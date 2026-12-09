@@ -1,0 +1,58 @@
+[
+  {
+    "objectID": "research.html",
+    "href": "research.html",
+    "title": "Research",
+    "section": "",
+    "text": "Keyword one  ·  Keyword two  ·  Keyword three\n\n\n\n\n\n Research statement\n\nReplace this with your research statement: two or three short paragraphs telling visitors what you work on, the questions that drive you, the methods you use, and what you aim to achieve. Write it for colleagues from neighbouring fields, not only for specialists: it is the first thing people read after your name.\nIf you have several research streams, give each one its own level-3 heading (as in the example below) so the page stays scannable.\n\nFirst research stream\nOne paragraph on this stream: the question, the approach, and why it matters.\n\n\nSecond research stream\nOne paragraph on this stream.\nIf you would like to talk about any of this, feel free to get in touch.\n\n Work in progress\n\n\n\n\nwip\n\n\nDoe, A. (n.d.). Nutrient loads and catchment topography: a hierarchical modelling approach. Manuscript in preparation.\n\nhierarchical models nutrients\n\n\n\n\n\n Publications\n\n\n2025\n\n\n\n\njournal article\n\n\nDoe, A. (2025). Long-term trends in stream invertebrate diversity under contrasting agricultural practices. Journal of Applied Freshwater Ecology. https://doi.org/10.0000/example.2025 Presented at the 2025 Annual Meeting of the Example Ecological Society\n\nbiodiversity land use time series\n\n\n\nAbstract\n\n\nAgricultural intensification is widely assumed to erode freshwater biodiversity, but long-term evidence at catchment scale remains scarce. Using fifteen years of monitoring data from 40 stations, we show that invertebrate diversity declined under intensive cultivation yet remained stable where riparian buffers exceeded 10 m. The findings inform agri-environment scheme design.\n\n\n\n\n\n\n2023\n\n\n\n\njournal article\n\n\nDoe, A., & Coauthor, B. (2023). Riparian buffers moderate the effects of nutrient runoff on macroinvertebrate communities. Freshwater Biology. https://doi.org/10.0000/example.2023\n\nriparian buffers nutrient runoff\n\n\n\n\n\n2021\n\n\n\n\njournal article\n\n\nDoe, A., Coauthor, B., & Thirdauthor, C. (2021). A field protocol for standardised kick-sampling in small streams. Methods in Ecology and Conservation. https://doi.org/10.0000/example.2021"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Your Name",
+    "section": "",
+    "text": "Keyword one  ·  Keyword two  ·  Keyword three\n\n\n Bio\n\nReplace this paragraph with two to four sentences about yourself: your position, your institution, what you study and with which methods, and what you aim to achieve with your work. Write it in the first person, as if introducing yourself at a conference.\nAdd a second paragraph for anything that does not fit your CV sections: a side interest, a mission statement, or what you are currently looking for (collaborations, positions).\n\n News\n\n\n\n\n\nJan 2026\n\n\npublication “Long-term trends in stream invertebrate diversity under contrasting agricultural practices” published in Journal of Applied Freshwater Ecology. doi:10.0000/example.2025\n\n\n\n\nSep 2025\n\n\nposition Started my postdoc at the University of Example.\n\n\n\n\n\n\n\n\nShow Earlier Entries\n\n\n\n\nJun 2025\n\n\npresentation Talk at the Annual Meeting of the Example Ecological Society, Example City.\n\n\n\n\nMar 2025\n\n\ngrant ExampleCatchment project funded by the Example Science Foundation."
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "PhD in Environmental Science, University of Example (2018 – 2022)\n\nThesis: “Land-use change and freshwater biodiversity: a catchment-scale analysis”, Example Institute of Aquatic Research\nAward: Best doctoral thesis, Example Faculty of Science\n\nMSc in Ecology, University of Somewhere (2016 – 2018)\n\nThesis: “Riparian buffers and macroinvertebrate communities”\n\nBSc in Biology, University of Elsewhere (2013 – 2016)\n\nMinor in Statistics"
+  },
+  {
+    "objectID": "about.html#education",
+    "href": "about.html#education",
+    "title": "About",
+    "section": "",
+    "text": "PhD in Environmental Science, University of Example (2018 – 2022)\n\nThesis: “Land-use change and freshwater biodiversity: a catchment-scale analysis”, Example Institute of Aquatic Research\nAward: Best doctoral thesis, Example Faculty of Science\n\nMSc in Ecology, University of Somewhere (2016 – 2018)\n\nThesis: “Riparian buffers and macroinvertebrate communities”\n\nBSc in Biology, University of Elsewhere (2013 – 2016)\n\nMinor in Statistics"
+  },
+  {
+    "objectID": "about.html#experience",
+    "href": "about.html#experience",
+    "title": "About",
+    "section": "Experience",
+    "text": "Experience\n\nPostdoctoral Researcher, University of Example (2023 – ongoing)\n\nProject: ExampleCatchment, modelling nutrient loads across 40 monitoring stations\nCo-supervision of two PhD students; statistical consulting for the department\n\nTeaching Assistant, University of Somewhere (2017 – 2018)\n\nIntroductory ecology (lectures, field practicals, exam grading)"
+  },
+  {
+    "objectID": "about.html#academic-service",
+    "href": "about.html#academic-service",
+    "title": "About",
+    "section": "Academic service",
+    "text": "Academic service\n\nReviewer for Journal of Applied Freshwater Ecology and Freshwater Biology (2022 – ongoing)\nOrganizer, Example Graduate Symposium on Freshwater Science (2024)\nDepartmental seminar coordinator, University of Example (2023 – 2024)"
+  },
+  {
+    "objectID": "about.html#media-community-engagement",
+    "href": "about.html#media-community-engagement",
+    "title": "About",
+    "section": "Media & community engagement",
+    "text": "Media & community engagement\n\nCitizen-science stream-monitoring program, Example Region (2023 – ongoing): coordination of 30 volunteers\nPublic lecture “What our streams can tell us”, Example Natural History Museum (2024)\nInterview on regional radio about the ExampleCatchment project (2025)"
+  },
+  {
+    "objectID": "about.html#skills-languages",
+    "href": "about.html#skills-languages",
+    "title": "About",
+    "section": "Skills & Languages",
+    "text": "Skills & Languages\nField sampling & environmental monitoring · Statistical modelling (R) · Geospatial analysis (QGIS) · Experimental design · Scientific writing · Grant writing · Science communication · Peer review · Undergraduate mentoring\nEnglish (native) · French (fluent) · German (conversational)"
+  }
+]
