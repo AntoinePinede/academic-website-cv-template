@@ -1,0 +1,279 @@
+/* Terminal-inspired section styling for this template.
+   Self-written stylesheet following the design pattern of the
+   gradstudent-quarto template (credited in the README; its own files are
+   all-rights-reserved and are not redistributed here). */
+
+.prompt-line {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.95rem;
+  color: #2c511f;
+  margin: 0.35rem 0;
+}
+
+.prompt-line .ps1 {
+  color: #16a34a;
+  font-weight: 600;
+}
+
+.prompt-line .host {
+  color: #15803d;
+}
+
+.section-cmd {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #166534;
+  margin: 2rem 0 0.7rem;
+  letter-spacing: 0.02em;
+  border-left: 3px solid #16a34a;
+  padding-left: 0.65rem;
+}
+
+.archive-divider {
+  height: 1px;
+  background: #e5e7eb;
+  margin: 1.4rem 0;
+}
+
+.pub-list {
+  margin-top: 0.4rem;
+}
+
+.pub-item {
+  display: flex;
+  gap: 1.2rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid #e5e7eb;
+}
+
+.pub-item:first-child {
+  border-top: none;
+}
+
+.pub-status {
+  flex: 0 0 4.6rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: #6b7280;
+  padding-top: 3px;
+}
+
+.pub-body {
+  flex: 1;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  min-width: 0;
+}
+
+.pub-flag {
+  display: inline-block;
+  background: #dcfce7;
+  color: #15803d;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 1px 8px;
+  margin-right: 6px;
+  vertical-align: 1px;
+}
+details summary {
+  cursor: pointer;
+}
+
+/* Prevent long links (DOIs, emails) from forcing horizontal scrolling */
+main, #quarto-document-content {
+  max-width: 100%;
+}
+
+.pub-body, .pub-body a {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 575.98px) {
+  .pub-item {
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+}
+
+/* ORCID icon: Bootstrap Icons ships no "orcid" glyph in any release, so the
+   bi-orcid class renders as an empty box. Draw the official iD mark as a
+   masked 1em vector glyph: identical box metrics to the other icons, and
+   colored via currentColor so it always matches them, including on hover. */
+a.about-link i.bi-orcid::before {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  background-color: currentColor;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%2016'%3E%3Ccircle%20cx='8'%20cy='8'%20r='6.9'%20fill='none'%20stroke='black'%20stroke-width='1.4'/%3E%3Ctext%20x='8.2'%20y='11.4'%20text-anchor='middle'%20font-family='Arial'%20font-size='9.6'%20font-style='italic'%20font-weight='bold'%20fill='black'%3EiD%3C/text%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%2016'%3E%3Ccircle%20cx='8'%20cy='8'%20r='6.9'%20fill='none'%20stroke='black'%20stroke-width='1.4'/%3E%3Ctext%20x='8.2'%20y='11.4'%20text-anchor='middle'%20font-family='Arial'%20font-size='9.6'%20font-style='italic'%20font-weight='bold'%20fill='black'%3EiD%3C/text%3E%3C/svg%3E");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+/* Center the header icons inside their buttons: Quarto adds a .15em right
+   margin (meant for links that have text after the icon) and line-height
+   spacing below the glyph, which pushes every icon off-center. */
+div.quarto-about-trestles .about-entity .about-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+div.quarto-about-trestles .about-entity .about-link i.bi {
+  margin-right: 0;
+}
+
+div.quarto-about-trestles .about-entity .about-link .about-link-text:empty {
+  display: none;
+}
+
+/* Research page: year blocks and per-paper metadata */
+.year-cmd {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: #166534;
+  margin: 1.7rem 0 0.5rem;
+  letter-spacing: 0.02em;
+}
+
+.year-cmd::before {
+  content: "./";
+  color: #16a34a;
+}
+
+.year-cmd::after {
+  content: "/";
+  color: #16a34a;
+}
+
+/* Presentation history: highlighted chip so it stands out from the text */
+.pub-pres {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: #15803d;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 3px;
+  padding: 3px 9px;
+  margin-top: 8px;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
+}
+
+/* Keyword tags: boxed chips with visible contrast */
+.pub-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.pub-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.63rem;
+  color: #334155;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  padding: 2px 8px;
+  border-radius: 3px;
+  letter-spacing: 0.03em;
+}
+
+.pub-abstract {
+  margin-top: 8px;
+}
+
+.pub-abstract summary {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  color: #6b7280;
+  cursor: pointer;
+  letter-spacing: 0.03em;
+  user-select: none;
+}
+
+.pub-abstract summary:hover {
+  color: #15803d;
+}
+
+.abstract-box {
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: #374151;
+  background: #f6faf6;
+  border: 1px solid #e5e7eb;
+  border-left: 3px solid #16a34a;
+  border-radius: 2px;
+  padding: 10px 12px;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+
+/* News feed: colored category chips so each entry type stands out at a glance */
+.news-cat {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: 1px solid;
+  border-radius: 999px;
+  padding: 1px 9px;
+  margin-right: 6px;
+  vertical-align: 1px;
+}
+.news-cat-pub { background: #f0fdf4; border-color: #bbf7d0; color: #15803d; }
+.news-cat-pos { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+.news-cat-pres { background: #f5f3ff; border-color: #ddd6fe; color: #6d28d9; }
+.news-cat-media { background: #fffbeb; border-color: #fde68a; color: #b45309; }
+.news-cat-grant { background: #fff1f2; border-color: #fecdd3; color: #be123c; }
+
+/* About/CV: nested sub-bullets form a clearly visible hierarchy:
+   green dash markers + lighter text, one level under the main bullets */
+main ul ul {
+  margin: 0.15rem 0 0.3rem 0;
+  padding-left: 1rem;
+}
+main ul ul > li {
+  font-size: 0.9em;
+  line-height: 1.5;
+  color: #475569;
+  padding-left: 0.15rem;
+  margin-bottom: 0.1rem;
+}
+main ul ul > li::marker {
+  content: "–";
+  color: #16a34a;
+}
+
+/* About Education/Experience entries: breathing room between the last
+   sub-bullet of a diploma or position and the next main bullet. Only
+   top-level bullets that own a sub-list match, so flat lists are untouched. */
+main ul > li:has(> ul) {
+  margin-bottom: 0.65rem;
+}
+
+/* Home hero photo: below the name and icon links */
+div.quarto-about-trestles .about-entity img.about-image {
+  order: 3;
+  margin: 1.5em 0 0 0;
+}
+/* Quarto emits the AnchorJS script even with anchor-links: false; it injects
+   its default chain-link icon after every .anchored heading at runtime. Hide
+   those dead links site-wide (a load-time script in header.html also removes
+   them from the DOM). */
+.anchorjs-link {
+  display: none !important;
+}

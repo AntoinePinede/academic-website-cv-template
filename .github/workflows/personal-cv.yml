@@ -1,0 +1,50 @@
+# Personal-CV workflow: renders the FULL CV (including personal data) to a
+# PDF and attaches it to this Actions run as a PRIVATE artifact. It is never
+# published: only people with access to your repository can download it,
+# and the artifact expires after 7 days. Use it for job applications.
+# It runs automatically when cv/cv-private.md changes, or manually from the
+# Actions tab ("Run workflow").
+on:
+  workflow_dispatch:
+  push:
+    branches: main
+    paths:
+      - cv/cv-private.md
+      - scripts/make_private_cv.sh
+
+name: Personal CV (private artifact)
+
+jobs:
+  personal-cv:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Set up Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+
+      - name: Cache TinyTeX
+        uses: actions/cache@v4
+        with:
+          path: ~/.TinyTeX
+          key: tinytex-${{ runner.os }}
+
+      - name: Install TinyTeX (for the CV PDF)
+        run: quarto install tinytex --no-prompt
+
+      - name: Install enumitem LaTeX package (best effort)
+        run: |
+          TLMGR="$(find "$HOME" -maxdepth 5 -name tlmgr -type f 2>/dev/null | head -1)"
+          if [ -n "$TLMGR" ]; then "$TLMGR" install enumitem || true; else echo "tlmgr not found; quarto will auto-install at render time"; fi
+
+      - name: Render personal CV PDF
+        run: bash scripts/make_private_cv.sh
+
+      - name: Upload personal CV as a private artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CV_Private
+          path: cv/CV_Private.pdf
+          if-no-files-found: error
+          retention-days: 7

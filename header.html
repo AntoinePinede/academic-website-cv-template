@@ -1,0 +1,29 @@
+<!-- Google Search Console ownership verification (see README, Part 6).
+     After you create your property in https://search.google.com/search-console/,
+     replace the placeholder line below with the exact meta tag Google gives you
+     (it contains your personal content="..." code), then commit. Do not remove
+     the tag afterwards: it must stay on all pages to keep your site verified.
+<meta name="google-site-verification" content="PASTE-YOUR-CODE-HERE" />
+-->
+
+<!-- Fonts for the terminal-inspired section design -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+<!-- Icons: Quarto's bundled Bootstrap Icons provides github, mortarboard and
+     envelope. It has no orcid glyph (none exists in any Bootstrap Icons
+     release), so styles.css draws the ORCID iD mark in pure CSS. Font Awesome
+     is provided by Quarto (fontawesome: true); do not load a second version. -->
+
+<!-- Optional: a favicon and a social-preview photo (JPG/PNG, uploaded under
+     assets/images/ via the GitHub web UI - binaries cannot be added by
+     editing text). See README, Part 6. -->
+
+<!-- AnchorJS (emitted by Quarto even with anchor-links: false) injects dead
+     chain-link icons next to headings on page load; strip them from the DOM. -->
+<script>
+  window.addEventListener('load', function () {
+    document.querySelectorAll('.anchorjs-link').forEach(function (el) { el.remove(); });
+  });
+</script>

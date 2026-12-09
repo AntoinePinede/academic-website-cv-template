@@ -1,0 +1,62 @@
+project:
+  type: website
+  render:
+    - index.qmd
+    - about.qmd
+    - research.qmd
+  resources:
+    - downloads/**
+
+execute:
+  freeze: auto
+
+website:
+  # --- EDIT ME: your name, one-line description, and your site URL ---------
+  title: "Your Name"
+  description: "Your Name, your research field, your institution"
+  site-url: "https://yourname.github.io/"
+  # ------------------------------------------------------------------------
+  # Open Graph / Twitter metadata: LinkedIn, X and messaging apps scrape these
+  # so a link to your site shows a proper title and description instead of
+  # concatenated text. The description is set explicitly here because without
+  # it the homepage og:description falls back to the concatenated subtitle.
+  # Do NOT put a description in index.qmd front matter: Quarto renders a
+  # page-level description visibly on the page (a line under the title).
+  open-graph:
+    description: "Your Name, your research field, your institution"
+  twitter-card:
+    description: "Your Name, your research field, your institution"
+
+  navbar:
+    align: center
+    collapse-below: lg
+    right:
+      - text: "Home"
+        href: index.qmd
+      - text: "CV"
+        href: downloads/CV_Public.pdf
+        target: _blank
+      - text: "Research"
+        href: research.qmd
+      - text: "About"
+        href: about.qmd
+
+  # --- EDIT ME: the footer line ---------------------------------------------
+  page-footer:
+    left: "© 2026 Your Name"
+  # --------------------------------------------------------------------------
+
+format:
+  html:
+    theme:
+      light: flatly
+    css: styles.css
+    include-in-header: header.html
+    fontsize: 1.0em
+    fontawesome: true
+    page-layout: full
+    # Open external links (DOIs, institutions, articles) in a new browser tab
+    # so visitors never leave the site. Internal navigation stays same-tab.
+    link-external-newwindow: true
+    # Remove the hover link-icon Quarto adds next to section headings
+    anchor-links: false

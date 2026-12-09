@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <!-- Placeholder hero image. Replace with your own photo:
+       upload a JPG/PNG under assets/images/ via the GitHub web UI, then point
+       the about.image field in index.qmd at it. -->
+  <rect width="800" height="600" fill="#f1f5f9"/>
+  <circle cx="400" cy="230" r="88" fill="#cbd5e1"/>
+  <path d="M215 470 a185 185 0 0 1 370 0" fill="#cbd5e1"/>
+  <text x="400" y="545" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="26" fill="#475569">Replace with your photo (assets/images/)</text>
+</svg>
