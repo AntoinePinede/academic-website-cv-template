@@ -129,8 +129,10 @@ Nothing below is required — the defaults produce a complete, coherent site. Bu
 
 1. If you have not pushed anything since Part 1, trigger the first build: **Actions** tab → **Quarto Publish** (left sidebar) → **Run workflow** → **Run workflow** button. Otherwise your last commit already started a build.
 2. Wait until the run shows a green check (first run: 4–6 minutes; later runs are faster).
-3. Now tell GitHub where the site lives. Go to **Settings** → **Pages** → *Build and deployment* → **Source**: select **Deploy from a branch**; **Branch**: select `gh-pages` and folder `/ (root)`; **Save**.
+3. Now tell GitHub where the site lives. Go to **Settings** → **Pages** → *Build and deployment* → **Source**: select **Deploy from a branch**; **Branch**: select `gh-pages` and folder `/ (root)`; **Save**. The `gh-pages` option only appears after the first green run, because that run is what creates the branch (see the note below).
 4. Wait a few minutes, then visit `https://yourname.github.io/`. Hard-refresh (Ctrl+F5 / Cmd+Shift+R) if you see nothing the first time.
+
+**What is this `gh-pages` branch?** Your repository has two branches that matter. `main` holds your files; `gh-pages` holds the *rendered website* — the HTML pages Quarto produces — and nothing else. The workflow overwrites `gh-pages` from scratch on every successful run; you never look at it, let alone edit it. The first successful run creates the branch automatically (this is a known Quarto quirk: its publish action refuses to run if the branch does not already exist, so the workflow creates it for you); GitHub Pages then simply serves whatever is on that branch. If you ever delete the branch, the next run recreates it.
 
 The navbar **CV** tab opens your public CV PDF; **Research** and **About** are generated from your CV. Congratulations, you have an academic website.
 
@@ -215,6 +217,7 @@ Everything under the hood, in one paragraph: your CV file carries invisible mark
 
 - **The site did not update after a push.** Open the **Actions** tab: the latest *Quarto Publish* run must show a green check. If it shows a red X, open the run and read the failed step (the most common cause is an unbalanced marker in `cv/cv-private.md`; the error message names the marker). If Actions shows a banner about enabling workflows, click it. If everything is green, hard-refresh your browser (Ctrl+F5 / Cmd+Shift+R).
 - **404 at `https://yourname.github.io/`.** Check **Settings** → **Pages**: the source must be *Deploy from a branch*, branch `gh-pages`, folder `/ (root)`. Also check that a `gh-pages` branch exists (it is created by the first successful workflow run).
+- **"ERROR: Unable to publish to GitHub Pages (the remote origin does not have a branch named 'gh-pages')".** The publish action needs the `gh-pages` branch to exist before it can publish. The template's workflow creates it automatically on the first run, so you should never see this — but if you do, either the *Ensure gh-pages branch exists (first run only)* step is missing from your copy of `.github/workflows/publish.yml` (re-copy it from this template), or the branch was deleted after a failed run: just push any commit and the next run recreates it, then check the run is green.
 - **The CV tab opens an error page.** The public PDF is built by the workflow; make sure the latest run is green, then hard-refresh.
 - **"ERROR: unbalanced … markers".** One of your marker blocks in `cv/cv-private.md` is missing its closing line, or a marker is not alone on its line. Fix the pair and push again.
 - **The About or Research page looks empty or wrong.** The CV section headings must be spelled exactly as in [cv/README.md](cv/README.md) (e.g. `## EDUCATION`, `### PUBLISHED PAPERS` inside a `WEB` block). Renaming a heading detaches it from the generator.
