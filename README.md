@@ -13,7 +13,10 @@ The full version of your CV, **including personal data, never appears on the web
 
 No hosting fees, no website builder, no coding in your day-to-day routine: updating the site is literally *edit one file, push*. You never touch HTML.
 
-**Live example of a site built with this pipeline:** [antoinepinede.github.io](https://antoinepinede.github.io/)
+**See it in action:**
+
+- **A real site built with this pipeline:** [antoinepinede.github.io](https://antoinepinede.github.io/) — the author's own website, which this template is the public, reusable version of.
+- **The dummy site this very repository produces:** [antoinepinede.github.io/academic-website-cv-template](https://antoinepinede.github.io/academic-website-cv-template/) — built automatically from this template's own files by the same pipeline you will use. It is exactly what your site looks like right after *Use this template*, before you add your CV (placeholder "Your Name" homepage and fictional "Alex J. Doe" CV).
 
 ## Contents
 
