@@ -128,6 +128,27 @@ Nothing below is required — the defaults produce a complete, coherent site. Bu
 - **Navbar tabs** — the tab list is `navbar.right` in `_quarto.yml`. To add a page (e.g. a Teaching page): create `teaching.qmd` at the repository root, add it to the `render:` list at the top of `_quarto.yml`, and add its entry to the navbar.
 - **Photo in link previews** — this is the one visible extra most people want. When someone shares your site's link on LinkedIn, X or in a messaging app, the preview card shows a thumbnail image only if the site provides one. Upload a JPG/PNG photo under `assets/images/` via the GitHub web UI (binary files cannot be added by editing text), then set `open-graph.image:` to its path in `_quarto.yml` (and, for the homepage hero, the `about.image` path in `index.qmd`). Until you do, shared links show a clean title and description but no picture.
 
+### Add a favicon (optional)
+
+The favicon is the small square icon next to the site title in the browser tab, in bookmark lists, and next to your URL in Google search results. The template ships without one, so browsers show a generic page icon until you add yours. An SVG favicon is a plain-text file, so unlike a photo it can be created directly in the GitHub web UI, in two small edits:
+
+1. Create the file `assets/images/favicon.svg` (**Add file → Create new file**). The simplest option is an initials monogram; replace `YN` with your initials and the two colors with yours (`#0f172a` is the dark background of the terminal-style design, `#16a34a` its accent green):
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="13" fill="#0f172a"/>
+  <text x="32" y="44" text-anchor="middle" font-family="'JetBrains Mono', Menlo, monospace" font-size="30" font-weight="700" fill="#16a34a">YN</text>
+</svg>
+```
+
+2. In `_quarto.yml`, add one line under `website:` and commit:
+
+```yaml
+website:
+  favicon: assets/images/favicon.svg
+```
+
+After the next green run, every built page carries the icon, and the monogram appears in the browser tab (hard-refresh to bypass the cache). Google picks it up automatically the next time it crawls the site, no Search Console step needed. One limitation: SVG favicons work in Chrome, Edge and Firefox, but Safari keeps showing its default tab icon unless you also add a PNG favicon later.
 ## Part 4 — Publish
 
 1. If you have not pushed anything since Part 1, trigger the first build: **Actions** tab → **Quarto Publish** (left sidebar) → **Run workflow** → **Run workflow** button. Otherwise your last commit already started a build.
@@ -160,9 +181,10 @@ Your site is live, but Google does not know it yet. Three steps, once:
 2. **Submit the sitemap.** In Search Console, open **Sitemaps**, enter `sitemap.xml` (the full URL is `https://yourname.github.io/sitemap.xml`; Quarto generates the file automatically on every build), and submit. This tells Google the site exists and lists its pages.
 3. **Request indexing.** In Search Console's search bar (URL inspection), paste your site's URL and click **Request indexing**. Google then typically indexes the site within a few days to a few weeks; you can follow queries, clicks and your average position under **Performance**.
 
-Two more things that shape how your site appears around the internet, already wired into the template:
+A few more things that shape how your site appears around the internet:
 
 - **Link previews:** `_quarto.yml` sets site-wide Open Graph and Twitter Card metadata, so LinkedIn, X and messaging apps show a proper title and description instead of raw text. Once you have a real photo, setting `open-graph.image` in `_quarto.yml` adds a thumbnail to every shared link.
+- **Favicon (optional):** the little icon next to your URL in Google search results and in the browser tab. Two small edits and an initials monogram; see the end of Part 3.
 - **Optional, custom domain:** if you want `yourname.com` instead of `yourname.github.io`, buy the domain and set it under **Settings** → **Pages** → **Custom domain** (then redo the Search Console verification for the new URL).
 
 ## Part 7 — The private CV for applications
@@ -212,7 +234,7 @@ Everything under the hood, in one paragraph: your CV file carries invisible mark
 | `.github/workflows/publish.yml` | On every push: generate, build the public PDF, publish to `gh-pages` |
 | `.github/workflows/personal-cv.yml` | On CV change: render the private PDF as a private artifact |
 | `downloads/` | The generated public CV PDF, served from the navbar |
-| `assets/images/` | Your photo / site images (upload binaries via the GitHub web UI) |
+| `assets/images/` | Site images: the optional favicon (Part 3) and your photo (binaries via the GitHub web UI) |
 | `.quartoignore` | Keeps `cv/` out of the site build |
 | `.gitignore` | Keeps generated files and the private PDF out of git |
 
