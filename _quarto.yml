@@ -16,6 +16,10 @@ website:
   description: "Your Name, your research field, your institution"
   site-url: "https://yourname.github.io/"
   # ------------------------------------------------------------------------
+  # Favicon: the "YN" placeholder initials monogram at assets/images/favicon.svg,
+  # shown in the browser tab and next to your URL in Google search results.
+  # Already wired; to make it yours, edit the "YN" in the SVG (README, Part 3).
+  favicon: assets/images/favicon.svg
   # Open Graph / Twitter metadata: LinkedIn, X and messaging apps scrape these
   # so a link to your site shows a proper title and description instead of
   # concatenated text. The description is set explicitly here because without
