@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Placeholder favicon: replace "YN" with your initials and, if you like,
+       the colors with yours (#0f172a is the dark background of the terminal-style
+       design, #16a34a its accent green). Declared via the favicon: key in
+       _quarto.yml; Quarto copies the file into the built site and emits the
+       <link rel="icon"> tag that browsers and Google search results read. -->
+  <rect width="64" height="64" rx="13" fill="#0f172a"/>
+  <text x="32" y="44" text-anchor="middle" font-family="'JetBrains Mono', Menlo, monospace" font-size="30" font-weight="700" fill="#16a34a">YN</text>
+</svg>
